@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Julio Cesar">
+    <meta name="keywords" content="Pedra, Papel, Tesoura">
+    <link rel="stylesheet" href="css/style.css">
+    <title>Jogo Jokenpo</title>
+</head>
+
+<body>
+    <header>
+        <h1 class="txtTitulo">Vamos Jogar Jokenpo?</h1>
+    </header>
+    <section>
+        <h2 class="txtEscolha">Escolha uma Opção:</h2>
+        <main class="programa">
+            <div class="entradaUsuario">
+                <div id="0" class="containerImagem" onclick="escolha(); verificarResultado()">
+                    <img class="imagem" src="img/pedra.png" alt="papel">
+                    <p class="txtImagem">PEDRA</p>
+                </div>
+                <div id="1" class="containerImagem" onclick="escolha()">
+                    <img class="imagem" src="img/papel.png" alt="papel">
+                    <p class="txtImagem">PAPEL</p>
+                </div>
+                <div id="2" class="containerImagem" onclick="escolha()">
+                    <img class="imagem" src="img/tesoura.png" alt="tesoura">
+                    <p class="txtImagem">TESOURA</p>
+                </div>
+            </div>
+
+            <div id="resultadoJogo" class="resultadoJogo">
+                <img id="resultadoUser" src="img/pedra.png" class="imagem imgResultado">
+                <p style="font-weight: bolder;">X</p>
+                <img id="resultadoPC" src="img/pc-pedra.png" class="imagem imgResultado">
+            </div>
+        </main>
+        <article class="imagemFundo">
+            <strong id="venceu" class="resultado venceu">Uhuuu! Venceu! &#129395;</strong>
+            <strong id="perdeu" class="resultado perdeu">Afff Perdeu! &#129324;</strong>
+            <strong id="empatou" class="resultado empatou">Deu Empate! &#129335;</strong>
+            <button id="botaoRecomecar" class="botaoRecomecar" onclick="recomecar()">Recomeçar</button>
+        </article>
+    </section>
+    <footer>
+        <p class="agradecimentos">Obrigado por jogar!</p>
+    </footer>
+
+    <script src="js/scriptMeta.js"></script>
+</body>
+
+</html>

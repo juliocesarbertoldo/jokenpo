@@ -1,0 +1,141 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.txtTitulo {
+  font-size: 25px;
+  font-weight: bold;
+  text-transform: uppercase;
+  margin-top: 5%;
+  padding: 5px;
+  text-align: center;
+  background-color: rgba(77, 77, 228, 0.623);
+  color: white;
+}
+
+.txtEscolha {
+  font-size: 20px;
+  color: #000050;
+  text-align: center;
+}
+
+.programa {
+  position: relative;
+  max-width: 800px;
+  margin: auto;
+}
+.programa .entradaUsuario {
+  display: flex;
+  flex-flow: row wrap;
+  align-content: center;
+  justify-content: center;
+  align-items: center;
+}
+.programa .selecionado {
+  transform: translateX(-50%) scale(0.5);
+  position: absolute;
+  top: 30%;
+  left: 8%;
+  transition: transform 1s;
+}
+.programa .oculto {
+  opacity: 0;
+  transition: opacity 1s;
+  display: none;
+}
+.programa .containerImagem {
+  width: 22%;
+  max-width: 200px;
+  height: -moz-fit-content;
+  height: fit-content;
+  margin: 5px;
+  box-shadow: 0 0 10px gray;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: opacity 0.5s, transform 0.5s;
+}
+.programa .containerImagem:hover {
+  background-color: greenyellow;
+  transition: 0.3s;
+}
+.programa .containerImagem .imagem {
+  display: block;
+  width: 80%;
+  margin: 0px auto;
+}
+.programa .containerImagem .txtImagem {
+  font-size: 13px;
+  font-weight: bolder;
+  text-align: center;
+  margin: 0;
+  padding: 5px;
+  background-color: rgba(77, 77, 228, 0.5);
+  color: white;
+  border-radius: 0 0 10px 10px;
+}
+
+.resultadoJogo {
+  display: flex;
+  flex-flow: row wrap;
+  align-content: center;
+  justify-content: center;
+  align-items: center;
+  display: none;
+}
+.resultadoJogo .imgResultado {
+  width: 30%;
+  max-width: 180px;
+  margin: 5px;
+  border-radius: 20px;
+  box-shadow: 0 0 10px gray;
+}
+
+.imagemFundo {
+  display: block;
+  max-width: 800px;
+  height: 60vh;
+  margin: auto;
+  padding: 50px;
+  text-align: center;
+  background: url("../img/jokempo.png") 50% no-repeat;
+  background-size: 65%;
+}
+.imagemFundo .resultado {
+  display: none;
+  text-align: center;
+  font-size: 20px;
+  font-weight: bolder;
+}
+.imagemFundo .resultado.venceu {
+  color: blue;
+}
+.imagemFundo .resultado.perdeu {
+  color: red;
+}
+.imagemFundo .botaoRecomecar {
+  display: none;
+  margin-top: 15px;
+  padding: 10px;
+  font-weight: bolder;
+  background-color: yellowgreen;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  box-shadow: 0 0 5px gray;
+  cursor: pointer;
+}
+.imagemFundo .botaoRecomecar:hover {
+  text-decoration: underline;
+}
+
+.agradecimentos {
+  text-align: center;
+  font-size: 12px;
+  padding: 5px;
+}/*# sourceMappingURL=style.css.map */

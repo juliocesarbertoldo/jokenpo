@@ -54,23 +54,51 @@ function escolha(elemento) {
 
 // FUNÇÃO DE VERIFICAÇÃO DE RESULTADO
 function verificarResultado() {
+    // Variáveis para resultado
+    const textoVenceu = ["Essa menina é muito boa. A Marjorie me venceu!", "Eu não acredito que perdi... Para de ganhar de mim Marjorie!", "Eu não quero mais brincar com você. Você ganha de mim!", "Quero uma revanche! Você vai ganhar só essa vez!", "Marjorie!!! Estou de mal de você. Você não deixa eu ganhar!"];
+
+    const textoPerdeu = ["Eu ganhei de você! Pito pito pito, cara de Mosquito", "Eu sou muito bom, eu ganho de você Marjorie", "Vou vencer todas da Marjorie", "Marjorie, chama alguém pra te ajudar porque você não consegue ganhar de mim hahaha", "Aiaiai, eu ganhei mais uma vez"];
+
+    const textoEmpate = ["Empatamos. Vamos jogar de novo? Quem perder paga um mico!", "Não venci! Mas você também não ganhou Marjorie.", "É até legal o empate, pelo menos você não pode tirar sarro de mim", "Não quero empatar nem perder, quero ganhar de você. Vamos jogar de novo", "A Marjorie não ganha de mim, no máximo empata. Quer tentar de novo?"];
+
+    let textoFinal = "";
+
+    // Random para escolher qual frase vai falar
+    frase = Math.floor(Math.random() * 5);
+
+    // Executar a condição para definir o resultado e a frase a ser dita
     switch (jogoUser + jogoPC) {
         case "pedratesoura":
         case "papelpedra":
         case "tesourapapel":
             venceu.style.display = "block";
+            textoFinal = textoVenceu[frase];
             break;
         case "pedrapapel":
         case "papeltesoura":
         case "tesourapedra":
             perdeu.style.display = "block";
+            textoFinal = textoPerdeu[frase];
             break;
         case "pedrapedra":
         case "papelpapel":
         case "tesouratesoura":
             empatou.style.display = "block";
+            textoFinal = textoEmpate[frase];
             break;
+        default:
+            if (frase < 0 || frase > 5) {
+                textoFinal = "Não vou comentar essa!";
+            };
     }
+
+    // Chamada da fala
+    const voz = speechSynthesis.getVoices()[0];
+    const fala = new SpeechSynthesisUtterance(textoFinal);
+    fala.voice = voz;
+    speechSynthesis.speak(fala);
+
+    // Mostrar o botão de Novo Jogo
     botaoRecomecar.style.display = "inline-block";
 }
 
@@ -101,7 +129,7 @@ function recomecar() {
 
 // FUNÇÃO PARA ROLAR IMGS ANTES DO RESULTADO DO USUARIO
 function animarTrocaImagemUser(elemento, imagem) {
-    let imagens = ["pedra", "papel", "tesoura","pedra", "papel", "tesoura","pedra", "papel", "tesoura"];
+    let imagens = ["pedra", "papel", "tesoura", "pedra", "papel", "tesoura", "pedra", "papel", "tesoura"];
     let i = 0;
     let tempo = setInterval(() => {
         elemento.src = `img/${imagens[i]}.png`;
@@ -115,7 +143,7 @@ function animarTrocaImagemUser(elemento, imagem) {
 
 // FUNÇÃO PARA ROLAR IMGS ANTES DO RESULTADO DO COMPUTADOR
 function animarTrocaImagemPC(elemento, imagem) {
-    let imagens = ["tesoura", "pedra", "papel","tesoura", "pedra", "papel","tesoura", "pedra", "papel"];
+    let imagens = ["tesoura", "pedra", "papel", "tesoura", "pedra", "papel", "tesoura", "pedra", "papel"];
     let i = 0;
     let tempo = setInterval(() => {
         elemento.src = `img/pc-${imagens[i]}.png`;
@@ -134,6 +162,7 @@ pedra.addEventListener("click", () => {
     animarTrocaImagemUser(resultadoUser, jogoUser);
     animarTrocaImagemPC(resultadoPC, jogoPC);
     setTimeout(verificarResultado, 1300);
+
 });
 
 papel.addEventListener("click", () => {

@@ -55,11 +55,11 @@ function escolha(elemento) {
 // FUNÇÃO DE VERIFICAÇÃO DE RESULTADO
 function verificarResultado() {
     // Variáveis para resultado
-    const textoVenceu = ["Essa menina é muito boa. A Marjorie me venceu!", "Eu não acredito que perdi... Para de ganhar de mim Marjorie!", "Eu não quero mais brincar com você. Você ganha de mim!", "Quero uma revanche! Você vai ganhar só essa vez!", "Marjorie!!! Estou de mal de você. Você não deixa eu ganhar!"];
+    const textoVenceu = ["O Edivaldo me venceu!", "Eu não acredito que perdi... Sou uma IA muito fraca. Você ganha de mim!", "Quero uma revanche! Você vai ganhar só essa vez!", "Edivaldo!!! Só ganha de IA, quero ver ganhar de outra pessoa real!"];
 
-    const textoPerdeu = ["Eu ganhei de você! Pito pito pito, cara de Mosquito", "Eu sou muito bom, eu ganho de você Marjorie", "Vou vencer todas da Marjorie", "Marjorie, chama alguém pra te ajudar porque você não consegue ganhar de mim hahaha", "Aiaiai, eu ganhei mais uma vez"];
+    const textoPerdeu = ["Eu ganhei de você! Pito pito pito, cara de Mosquito", "Eu sou muito bom!, eu ganho de você Marjorie", "Vou vencer todas seu pato", "Edivaldo, chama alguém pra te ajudar porque você não consegue ganhar de mim hahaha", "Aiaiai, eu ganhei mais uma vez"];
 
-    const textoEmpate = ["Empatamos. Vamos jogar de novo? Quem perder paga um mico!", "Não venci! Mas você também não ganhou Marjorie.", "É até legal o empate, pelo menos você não pode tirar sarro de mim", "Não quero empatar nem perder, quero ganhar de você. Vamos jogar de novo", "A Marjorie não ganha de mim, no máximo empata. Quer tentar de novo?"];
+    const textoEmpate = ["Empatamos. Vamos jogar de novo? Quem perder paga um mico!", "Não venci! Mas você também não ganhou.", "É até legal o empate, pelo menos você não pode tirar sarro de mim", "Não quero empatar nem perder, quero ganhar de você. Vamos jogar de novo", "Edivaldo não ganha de mim, no máximo empata. Quer tentar de novo?"];
 
     let textoFinal = "";
 

@@ -8,6 +8,7 @@ const venceu = document.getElementById("venceu");
 const perdeu = document.getElementById("perdeu");
 const empatou = document.getElementById("empatou");
 const botaoRecomecar = document.getElementById("botaoRecomecar");
+const inputNome = document.getElementById("nomeJogador");
 // DECLARAÇÃO DE VARIÁVEIS
 let jogoUser = "pedra";
 let jogoPC;

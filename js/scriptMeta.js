@@ -55,17 +55,37 @@ function escolha(elemento) {
 
 // FUNÇÃO DE VERIFICAÇÃO DE RESULTADO
 function verificarResultado() {
-    // Variáveis para resultado
-    const textoVenceu = ["O Edivaldo me venceu!", "Eu não acredito que perdi... Sou uma IA muito fraca. Você ganha de mim!", "Quero uma revanche! Você vai ganhar só essa vez!", "Edivaldo!!! Só ganha de IA, quero ver ganhar de outra pessoa real!"];
+    // Pega o nome digitado. Se estiver vazio, usa "Jogador" como padrão
+    const nome = inputNome.value.trim() || "Jogador";
 
-    const textoPerdeu = ["Eu ganhei de você! Pito pito pito, cara de Mosquito", "Eu sou muito bom!, eu ganho de você Marjorie", "Vou vencer todas seu pato", "Edivaldo, chama alguém pra te ajudar porque você não consegue ganhar de mim hahaha", "Aiaiai, eu ganhei mais uma vez"];
+    // Frases usando ${nome} para personalizar
+    const textoVenceu = [
+        `O ${nome} me venceu!`,
+        `Eu não acredito que perdi... Sou uma IA muito fraca. Você ganha de mim, ${nome}!`,
+        `Quero uma revanche, ${nome}! Você vai ganhar só essa vez!`,
+        `${nome}!!! Só ganha de I,A, quero ver ganhar de outra pessoa real!`,
+        `Parabéns ${nome}, você deu sorte dessa vez!` // 5ª frase adicionada para evitar erro
+    ];
 
-    const textoEmpate = ["Empatamos. Vamos jogar de novo? Quem perder paga um mico!", "Não venci! Mas você também não ganhou.", "É até legal o empate, pelo menos você não pode tirar sarro de mim", "Não quero empatar nem perder, quero ganhar de você. Vamos jogar de novo", "Edivaldo não ganha de mim, no máximo empata. Quer tentar de novo?"];
+    const textoPerdeu = [
+        `Eu ganhei de você, ${nome}! Pito pito pito, cara de Mosquito`,
+        `Eu sou muito bom! Eu ganho fácil de você, ${nome}`,
+        `Vou vencer todas seu pato`,
+        `${nome}, chama alguém pra te ajudar porque você não consegue ganhar de mim hahaha`,
+        `Aiaiai, eu ganhei mais uma vez de você, ${nome}`
+    ];
+
+    const textoEmpate = [
+        `Empatamos, ${nome}. Vamos jogar de novo? Quem perder paga um mico!`,
+        `Não venci! Mas você também não ganhou, ${nome}.`,
+        `É até legal o empate, pelo menos você não pode tirar sarro de mim`,
+        `Não quero empatar nem perder, quero ganhar de você, ${nome}. Vamos jogar de novo`,
+        `${nome} não ganha de mim, no máximo empata. Quer tentar de novo?`
+    ];
 
     let textoFinal = "";
-
-    // Random para escolher qual frase vai falar
-    frase = Math.floor(Math.random() * 5);
+    // Sorteia baseado no tamanho exato da lista (evita erros)
+    let frase = Math.floor(Math.random() * 5);
 
     // Executar a condição para definir o resultado e a frase a ser dita
     switch (jogoUser + jogoPC) {

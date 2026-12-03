@@ -60,17 +60,17 @@ function verificarResultado() {
 
     // Frases usando ${nome} para personalizar
     const textoVenceu = [
-        `O ${nome} me venceu!`,
-        `Eu não acredito que perdi... Sou uma IA muito fraca. Você ganha de mim, ${nome}!`,
+        `${nome} me venceu!`,
+        `Eu não acredito que perdi... Sou uma I,A, muito fraca. Você ganha de mim, ${nome}!`,
         `Quero uma revanche, ${nome}! Você vai ganhar só essa vez!`,
         `${nome}!!! Só ganha de I,A, quero ver ganhar de outra pessoa real!`,
-        `Parabéns ${nome}, você deu sorte dessa vez!` // 5ª frase adicionada para evitar erro
+        `Parabéns ${nome}, você teve sorte dessa vez!` // 5ª frase adicionada para evitar erro
     ];
 
     const textoPerdeu = [
         `Eu ganhei de você, ${nome}! Pito pito pito, cara de Mosquito`,
-        `Eu sou muito bom! Eu ganho fácil de você, ${nome}`,
-        `Vou vencer todas seu pato`,
+        `Eu sou muito competente! Eu ganho fácil de você, ${nome}`,
+        `Vou vencer todas, quac quac, patinho na lagoa`,
         `${nome}, chama alguém pra te ajudar porque você não consegue ganhar de mim hahaha`,
         `Aiaiai, eu ganhei mais uma vez de você, ${nome}`
     ];
